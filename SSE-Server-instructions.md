@@ -6,7 +6,7 @@ Explanation
 3. Build a Docker image
 4. Start the server using the .env file variable `SSE_SECRET` 
 
-Alternatively to step 3 you can directly feeding the environmental variable in SSE_SECRET variable from command line, but it makes for very fiddly / slow developmental experience
+Alternatively to step 4 and the .env file you can directly feeding the environmental variable in SSE_SECRET variable from command line, but it makes for very fiddly / slow developmental experience with tons of copy pasting.
 
 Instructions
 <details>
