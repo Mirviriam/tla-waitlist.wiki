@@ -19,6 +19,7 @@ Instructions
    <summary>CLI Prompts</summary>
    
    ```
+   cd /srv    (if you're following our recommendation)
    mkdir waitListApp
    cd waitListApp
    cp Example.env .env
