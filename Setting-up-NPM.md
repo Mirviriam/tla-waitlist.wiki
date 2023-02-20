@@ -5,10 +5,13 @@ Had to run as global install as couldn't purge our files on server:
 (Found fix on stackoverflow & didn't copy link)
 
 
-npm install -g n
+`npm install -g n`
 
-n lts
-n latest
+`n lts`
+
+`n latest`
+
+
 	added 1 package, and audited 2 packages in 476ms
 
 	found 0 vulnerabilities
@@ -31,15 +34,19 @@ n latest
 		   fetch : https://nodejs.org/dist/v19.6.0/node-v19.6.0-linux-x64.tar.xz
 		 copying : node/19.6.0
 	   installed : v19.6.0 (with npm 9.4.0
-
+```
 npm install -g npm
 n lts
 n latest
 node --version
 bash -r 	   
 n prune
+```
 
+Test run after...
+```
 npm run build
 npm install -g npm
 npm -g update
 npm run build
+```
