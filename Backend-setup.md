@@ -1,0 +1,67 @@
+
+###### Setup and run the Backend
+1. Navigate to the `backend/` directory
+2. Create a config.toml file and populate the environment variables:
+   * Use `openssl rand -hex 32` to generate a new app `token_secret`
+   * ESI `client_id` and `client_secret` values come from step 2
+   * SSE `secret` should be the same as the `SSE_SECRET` used when launching the SSE server
+3. Run the `shrink-sde.sh` script
+4. Login to mysql, and create a database called `waitlist`
+5. Copy the SQL queries from `sql/mysql.sql` into the mysql terminal and execute them
+6. Set environment variables using export: `DATABASE_ENGINE=mysql` and `DATABASE_URL=mysql://usrname:passwd@localhost/waitlist?ssl-mode=disabled` 
+7. Compile the code using `cargo build --release --no-default-features --features=mysql`
+8. Run the server
+9. Run the frontend (see section below)
+10. Click on login and complete the SSO workflow with at least one character
+11. Insert a record in the `admin` table to give yourself `council` permissions
+12. Navigate to the Fleet page and "ESI re-auth as FC"
+
+<details>
+   <summary>CLI Prompts</summary>
+   
+   ```
+
+  	New way
+		Move all the SQL & Shell (sh) files we need from SQL into backend directory
+		Execute them 
+		Run sql user configuration script 
+			sh ConfigBackEndDB.sh
+		Run the database setup
+			mysql --user=waitlist --password=dbyou waitlist < mysql.sql
+		You have to go sign in to generate your characters records from CCP
+		Run the admin creation tool
+			mysql --user=$DATABASE_USER --password=$DATABASE_PASS $DATABASE_NAME < grantCouncil.sql
+   # Setup app (steps 1-3)
+   cd backend/
+   cp config.example.toml config.toml & nano config.toml
+   sh shrink-sde.sh
+
+   # Setup Database (step 4-5)
+   mysql -u root -p
+   CREATE DATABASE IF NOT EXISTS waitlist;
+   use waitlist;
+   
+   # Now copy and paste and run the mysql.sql script
+
+   
+   # Start backend (step 6-8)
+   export DATABASE_ENGINE=mysql
+   export DATABASE_URL=mysql://usrname:passwd@localhost/waitlist?ssl-mode=disabled
+   cargo build --release --no-default-features --features=mysql
+   cargo run
+
+   # Now build and run frontend in a separate shell (step 9, also see section below)
+
+   # Final things (step 10-12)
+   mysql -u root -p
+   use waitlist;
+   INSERT INTO admin (character_id, role, granted_at, granted_by_id)
+   SELECT
+       id AS character_id,
+       'council' AS role,
+       CURRENT_TIMESTAMP() AS granted_at,
+       id AS granted_by_id
+   FROM `character` WHERE name = 'YOUR CHARACTER NAME';
+   ## Quit the shell using 'exit;'
+   ```
+</details>
