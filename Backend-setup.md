@@ -27,7 +27,7 @@
 		Run sql user configuration script 
 			sh ConfigBackEndDB.sh
 		Run the database setup
-			mysql --user=waitlist --password=dbyou waitlist < mysql.sql
+			mysql --user=DATABASE_USER --password=$DATABASE_PASS $DATABASE_NAME < importMe.sql
 		You have to go sign in to generate your characters records from CCP
 		Run the admin creation tool
 			mysql --user=$DATABASE_USER --password=$DATABASE_PASS $DATABASE_NAME < grantCouncil.sql
