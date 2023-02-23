@@ -30,7 +30,7 @@
 		sh ConfigBackEndDB.sh
 	Run the database setup
 		mysql --user=DATABASE_USER --password=$DATABASE_PASS $DATABASE_NAME < importMe.sql
-	You have to go sign in to generate your characters records from CCP
+	You have to start SSE, backend & frontend, then go webpage sign in to one of your characters.  Which generates records from CCP in our mysql server.
 	Run the admin creation tool
 		mysql --user=$DATABASE_USER --password=$DATABASE_PASS $DATABASE_NAME < grantCouncil.sql
    ```
