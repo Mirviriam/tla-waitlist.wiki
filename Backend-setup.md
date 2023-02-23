@@ -7,7 +7,9 @@
    * SSE `secret` should be the same as the `SSE_SECRET` used when launching the SSE server
 3. Run the `shrink-sde.sh` script
 4. Login to mysql, and create a database called `waitlist`
-5. Copy the SQL query files from the wiki or sql directory [sql/importMe.sql](https://github.com/Mirviriam/tla-waitlist/wiki/importMe.sql) or [sql/importMe.rb](https://github.com/Mirviriam/tla-waitlist/wiki/importMe.rb) to the backend folder and execute them
+5. Copy the SQL query files from the sql directory or wiki to the backend folder and execute them:
+   * [sql/importMe.sql](https://github.com/Mirviriam/tla-waitlist/wiki/importMe.sql) or [sql/importMe.rb](https://github.com/Mirviriam/tla-waitlist/wiki/importMe.rb)
+   * [grantCouncil.sql](https://github.com/Mirviriam/tla-waitlist/wiki/grantCouncil.sql) 
 6. Set environment variables using export: `DATABASE_ENGINE=mysql` and `DATABASE_URL=mysql://usrname:passwd@localhost/waitlist?ssl-mode=disabled` 
 7. Compile the code using `cargo build --release --no-default-features --features=mysql`
 8. Run the server
@@ -23,6 +25,7 @@
 
   	New way
 		Move all the SQL & Shell (sh) files we need from SQL into backend directory
+                * Note the .sh files might already be in backend
 		Execute them 
 		Run sql user configuration script 
 			sh ConfigBackEndDB.sh
