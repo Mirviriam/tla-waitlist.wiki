@@ -7,11 +7,11 @@
    * SSE `secret` should be the same as the `SSE_SECRET` used when launching the SSE server
 3. Run the `shrink-sde.sh` script
 4. Login to mysql, and create a database called `waitlist`
-5. Copy the SQL queries from `sql/mysql.sql` into the mysql terminal and execute them
+5. Copy the SQL query files from the wiki or sql directory [sql/importMe.sql](https://github.com/Mirviriam/tla-waitlist/wiki/importMe.sql) or [sql/importMe.rb](https://github.com/Mirviriam/tla-waitlist/wiki/importMe.rb) to the backend folder and execute them
 6. Set environment variables using export: `DATABASE_ENGINE=mysql` and `DATABASE_URL=mysql://usrname:passwd@localhost/waitlist?ssl-mode=disabled` 
 7. Compile the code using `cargo build --release --no-default-features --features=mysql`
 8. Run the server
-9. Run the frontend (see section below)
+9. Run the frontend (see section on frontend)
 10. Click on login and complete the SSO workflow with at least one character
 11. Insert a record in the `admin` table to give yourself `council` permissions
 12. Navigate to the Fleet page and "ESI re-auth as FC"
