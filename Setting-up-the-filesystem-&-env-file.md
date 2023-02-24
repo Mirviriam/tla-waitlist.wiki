@@ -14,7 +14,7 @@ Explanation of steps
 
 Instructions
 <details>
-   <summary>CLI Prompts</summary>
+   <summary>CLI Prompts - Setting up the file system</summary>
    
    ```
    cd /srv    (if you're following our recommendation)
