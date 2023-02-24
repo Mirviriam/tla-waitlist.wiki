@@ -37,7 +37,7 @@ Type 'help;' or '\h' for help. Type '\c' to clear the current input statement.
 
 mysql>
 
-### ERROR 1046 (3D000): No database selected
+### ERROR 1046 (3D000): No database selected 
 
 └─# mysql
 Welcome to the MySQL monitor.  Commands end with ; or \g.
@@ -54,10 +54,17 @@ Type 'help;' or '\h' for help. Type '\c' to clear the current input statement.
 
 mysql> INSERT INTO waitlist (name, is_open, is_archived) values ("TDF HQ", 0, 0);
 ERROR 1046 (3D000): No database selected
-mysql> use waitlist_m1rv
+mysql> use waitlist_m1rv;
 Reading table information for completion of table and column names
 You can turn off this feature to get a quicker startup with -A
 
 Database changed
+
+### / Also waitlist not available
+
+mysql> use waitlist_m1rv;
+
+Database changed
+
 mysql> INSERT INTO waitlist (name, is_open, is_archived) values ("TDF HQ", 0, 0);
 Query OK, 1 row affected (0.08 sec)
