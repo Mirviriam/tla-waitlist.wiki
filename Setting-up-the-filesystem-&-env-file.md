@@ -28,6 +28,12 @@ Instructions
    ```
 </details>
 
+The files have to be ran where they live.  In my case /srv/waitlist or /srv.  
+
+You can use `ls -la` to check for the presence of the files.
+
+To see the content of the files you can `cat <filename>`
+
 <details>
    <summary>CLI Prompts - M1rv's cheat .env file</summary>
 
