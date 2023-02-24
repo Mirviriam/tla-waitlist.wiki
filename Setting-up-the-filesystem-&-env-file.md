@@ -5,7 +5,7 @@ _All instructions will be summarized & then explicit Command Line Interface (CLI
 ###### Setup file structure & .env file
 
 Explanation of steps
-1. Create a directory not in the www, likely in SRV which is site specific server directory - the git clone commands for the SSE & the TLA-Waitlist will run from this directory it will be considered the project home.  You can make a folder to old them all & keep this project separate from your others.  I just put them in `/srv` for convienance as nothing else will run on this server.
+1. Create a directory not in the www, likely in `/SRV` which is site specific server directory - the git clone commands for the SSE & the TLA-Waitlist will run from this directory it will be considered the project home.  You can make a folder to old them all & keep this project separate from your others.  I just put them in `/srv/waitListApp`.
 2. Move into that directory
 3. We will copy the `Example.env` file with name `.env` to the new directory
 4. Fill in your choices
