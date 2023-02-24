@@ -12,14 +12,6 @@ Explanation of steps
   * URLs of your application, callback etc
   * leave ones you haven't been instructed to setup blank until instructions call for them by luna or my guide like the SSE secret etc
 
-Note:  If you use the env file to save time typing you will have to run `source .env` from where ever you put the file for all command prompt windows you make
-
-The files have to be ran where they live.  In my case `/srv/waitlist` or `/srv`.  
-
-You can use `ls -la` to check for the presence of the files.
-
-To see the content of the files you can `cat <filename>`
-
 Instructions
 <details>
    <summary>CLI Prompts</summary>
@@ -33,6 +25,14 @@ Instructions
    openssl rand -hex 32 & copy this into the SSE_secret key field 
    ```
 </details>
+
+Note:  If you use the env file to save time typing you will have to run `source .env` from where ever you put the file for all command prompt windows you make
+
+The files have to be ran where they live.  In my case `/srv/waitlist` or `/srv`.  
+
+You can use `ls -la` to check for the presence of the files.
+
+To see the content of the files you can `cat <filename>`
 
 <details>
    <summary>CLI Prompts - Making an .env file</summary>
