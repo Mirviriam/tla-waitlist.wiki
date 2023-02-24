@@ -26,13 +26,15 @@ Instructions
    ```
 </details>
 
-Note:  If you use the env file to save time typing you will have to run `source .env` from where ever you put the file for all command prompt windows you make
+### Using .env files
 
-The files have to be ran where they live.  In my case `/srv/waitlist` or `/srv`.  
+* If you use the env file to save time typing you will have to run `source .env` 
 
-You can use `ls -la` to check for the presence of the files.
+* The files have to be from the folder they are stored each time you login, open a new terminal, restart services, etc.  
 
-To see the content of the files you can `cat <filename>`
+* You can use `ls -la` to check for the presence of the files.
+
+* You can see the content of the files you can `cat <filename>`, in this case `cat .env`
 
 <details>
    <summary>CLI Prompts - Making an .env file</summary>
