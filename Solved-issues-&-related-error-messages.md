@@ -60,7 +60,7 @@ You can turn off this feature to get a quicker startup with -A
 
 Database changed
 
-### / Also waitlist not available
+### waitlist not available
 
 mysql> use waitlist_m1rv;
 
