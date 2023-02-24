@@ -50,6 +50,7 @@ Instructions
    export DATABASE_URL="mysql://$DATABASE_NAME:$DATABASE_PASS@127.0.0.1/$DATABASE_NAME?ssl-mode=disabled"
    echo "DATABASE_URL:  $DATABASE_URL"
    ```
+To use this do `source .env`
 
 </details>
 
