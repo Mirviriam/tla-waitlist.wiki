@@ -84,6 +84,7 @@ The other was:
   hit the 'esc' for escape key
   do ":wq"  to write & exit
   ```
+  To use the file in the project home you just type `source .start_sse`
 
 </details>
 
@@ -106,6 +107,7 @@ The other was:
   hit the 'esc' for escape key
   do ":wq"  to write & exit
   ```
+  To use the file in the project home you just type `source .start_be`
 
 </details>
 <details>
@@ -126,5 +128,5 @@ The other was:
   hit the 'esc' for escape key
   do ":wq"  to write & exit
   ```
-
+  To use the file in the project home you just type `source .start_fe`
 </details>
