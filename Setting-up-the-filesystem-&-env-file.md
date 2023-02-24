@@ -1,7 +1,5 @@
 _All instructions will be summarized & then explicit Command Line Interface (CLI) Prompt will be shown below_
 
-#### SSE Service
-
 ###### Setup file structure & .env file
 
 Explanation of steps
