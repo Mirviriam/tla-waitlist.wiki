@@ -12,7 +12,7 @@ Explanation of steps
   * Usernames & passwords (don't use same users or passwords)
   * secrets (see ESI setup step for that secret & we will use rand command for our services)
   * URLs of your application, callback etc
-  * leave ones you haven't been instructed to setup blank until instructions call for them
+  * leave ones you haven't been instructed to setup blank until instructions call for them by luna or my guide like the SSE secret etc
 
 Note:  If you use the env file to save time typing you will have to run `source .env` from where ever you put the file for all command prompt windows you make
 
