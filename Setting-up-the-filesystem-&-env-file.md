@@ -14,6 +14,12 @@ Explanation of steps
 
 Note:  If you use the env file to save time typing you will have to run `source .env` from where ever you put the file for all command prompt windows you make
 
+The files have to be ran where they live.  In my case `/srv/waitlist` or `/srv`.  
+
+You can use `ls -la` to check for the presence of the files.
+
+To see the content of the files you can `cat <filename>`
+
 Instructions
 <details>
    <summary>CLI Prompts</summary>
@@ -28,14 +34,8 @@ Instructions
    ```
 </details>
 
-The files have to be ran where they live.  In my case /srv/waitlist or /srv.  
-
-You can use `ls -la` to check for the presence of the files.
-
-To see the content of the files you can `cat <filename>`
-
 <details>
-   <summary>CLI Prompts - M1rv's cheat .env file</summary>
+   <summary>CLI Prompts - Making an .env file</summary>
 
    ```
    export DATABASE_ENGINE=mysql
@@ -96,7 +96,7 @@ The other was:
 </details>
 
 <details>
-   <summary>CLI Prompts - Starting Backend </summary>
+   <summary>CLI Prompts - Making a Startup Backend script </summary>
 
   
   ```
@@ -118,7 +118,7 @@ The other was:
 
 </details>
 <details>
-   <summary>CLI Prompts - Starting Front End</summary>
+   <summary>CLI Prompts - Making a startup Front End script</summary>
 
   ```
   touch .start_fe
