@@ -54,3 +54,79 @@ Instructions
    ```
 
 </details>
+
+### Service start up scripts
+Extra files for less typing when start / restarting services
+ 
+Be sure to change the path to your folders to whatever you made - in my case it was:
+
+ `/srv/.env` then moving into `tla-waitlist/backend` & `tla-waitlist/backend` 
+
+front end for one project
+
+The other was:
+
+ `/srv/waitlist/.env`
+ `/srv/waitlist/tla-waitlist/backend`
+ `/srv/waitlist/tla-waitlist/front`
+
+<details>
+   <summary>CLI Prompts - Starting SSE Server</summary>
+
+  ```
+  touch .start_sse
+
+  vi .start_sse
+  hit 'i' key for insert
+  paste in the following:
+  
+  source .env
+  docker run --env SSE_SECRET=$SSE_SECRET tdf/sse
+
+  hit the 'esc' for escape key
+  do ":wq"  to write & exit
+  ```
+
+</details>
+
+<details>
+   <summary>CLI Prompts - Starting Backend </summary>
+
+  
+  ```
+  touch .start_be
+
+  vi .start_be
+  hit 'i' key for insert
+  paste in the following:
+
+  source .env
+  service mysql start
+  cd /srv/tla-waitlist/backend/
+  cargo run
+
+  hit the 'esc' for escape key
+  do ":wq"  to write & exit
+  ```
+
+</details>
+<details>
+   <summary>CLI Prompts - Starting Front End</summary>
+
+  ```
+  touch .start_fe
+
+  vi .start_fe
+  hit 'i' key for insert
+  paste in the following:
+
+  source .env
+  cd /srv/tla-waitlist/frontend
+  npm run start
+
+
+  hit the 'esc' for escape key
+  do ":wq"  to write & exit
+  ```
+
+</details>
