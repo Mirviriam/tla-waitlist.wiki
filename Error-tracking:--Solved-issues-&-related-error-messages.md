@@ -81,6 +81,10 @@ Extra details:
 
 NPM Build is erroring - stackoverflow reports tersers 14.x over more recent versions - [Link](https://stackoverflow.com/questions/54498596/how-do-i-resolve-the-react-app-error-for-npm-run-build-failed-to-compile-faile)
 
+Debugger for google chrome:
+
+Failed to load resource: the server responded with a status of 404 (Not Found)
+
 Backend:
 
 ````
