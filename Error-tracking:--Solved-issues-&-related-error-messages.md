@@ -5,22 +5,22 @@ This first section is to serve as reminder of the little painful issues which cr
 ### DATABASE_URL 
 **Error**:
 
-  something DATABASE_URL something
+ > something DATABASE_URL something
 
 **Quick fix**:
 
-  This is related to Luna's repo step 6 - [Backend Setup](https://github.com/luna-duclos/tla-waitlist#setup-and-run-the-backend)
+ > This is related to Luna's repo step 6 - [Backend Setup](https://github.com/luna-duclos/tla-waitlist#setup-and-run-the-backend)
 
 **Context**:
 
-  This specifically stems from use of SQLX in rust is a compiled language which means it needs all of the data ahead of time.  
+ > This specifically stems from use of SQLX in rust is a compiled language which means it needs all of the data ahead of time.  
 
-  SQLX was not originally designed for this purpose with a compiled language, thus doesn't have the info it needs during compile time so it's designed as noted on front page of [SQLX](https://github.com/launchbadge/sqlx#compile-time-verification) repo to throw this error if you forget to put an environmental variable named `DATABASE_URL` with the correct format.
+ > SQLX was not originally designed for this purpose with a compiled language, thus doesn't have the info it needs during compile time so it's designed as noted on front page of [SQLX](https://github.com/launchbadge/sqlx#compile-time-verification) repo to throw this error if you forget to put an environmental variable named `DATABASE_URL` with the correct format.
 
 ### Can't connect to local MySQL server through socket
 
 > mysql  
-ERROR 2002 (HY000): Can't connect to local MySQL server through socket '/var/run/mysqld/mysqld.sock' (2)
+> ERROR 2002 (HY000): Can't connect to local MySQL server through socket '/var/run/mysqld/mysqld.sock' (2)
 
 **Fix**:
                                                                                                                                                                                                        
@@ -53,12 +53,12 @@ Database changed
 
 ### waitlist not available
 
-mysql> use waitlist_m1rv;
+> mysql> use waitlist_m1rv;
 
 Database changed
 
-mysql> INSERT INTO waitlist (name, is_open, is_archived) values ("TDF HQ", 0, 0);
-Query OK, 1 row affected (0.08 sec)
+> mysql> INSERT INTO waitlist (name, is_open, is_archived) values ("TDF HQ", 0, 0);
+> Query OK, 1 row affected (0.08 sec)
 
 
 # Unsolved
