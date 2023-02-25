@@ -68,3 +68,45 @@ Database changed
 
 mysql> INSERT INTO waitlist (name, is_open, is_archived) values ("TDF HQ", 0, 0);
 Query OK, 1 row affected (0.08 sec)
+
+### Redirect URL fills with wrapped / parsed string
+
+http://localhost:3000/auth/%3C!doctype%20html%3E%3Chtml%20lang=%22en%22%3E%3Chead%3E%3Cmeta%20charset=%22utf-8%22/%3E%3Cmeta%20name=%22viewport%22%20content=%22width=device-width,initial-scale=1%22/%3E%3Cmeta%20name=%22theme-color%22%20content=%22#000000%22/%3E%3Ctitle%3ETLA:%20Three%20Letter%20Acronym%3C/title%3E%3Cscript%20defer=%22defer%22%20src=%22/static/js/main.a5a9cfb4.js%22%3E%3C/script%3E%3Clink%20href=%22/static/css/main.5efd662a.css%22%20rel=%22stylesheet%22%3E%3C/head%3E%3Cbody%3E%3Cnoscript%3EYou%20need%20to%20enable%20JavaScript%20to%20run%20this%20app.%3C/noscript%3E%3Cdiv%20id=%22root%22%3E%3C/div%3E%3C/body%3E%3C/html%3E
+
+Back end shows:
+
+ HTTP  25/02/2023 07:31:07 127.0.0.1 GET /auth/%3C!doctype%20html%3E%3Chtml%20lang=%22en%22%3E%3Chead%3E%3Cmeta%20charset=%22utf-8%22/%3E%3Cmeta%20name=%22viewport%22%20content=%22width=device-width,initial-scale=1%22/%3E%3Cmeta%20name=%22theme-color%22%20content=%22
+
+Extra details:
+
+NPM Build is erroring - stackoverflow reports tersers 14.x over more recent versions - [Link](https://stackoverflow.com/questions/54498596/how-do-i-resolve-the-react-app-error-for-npm-run-build-failed-to-compile-faile)
+
+Backend:
+
+````
+SELECT character_id FROM refresh_token; rows: 0, elapsed: 1.229ms
+thread 'tokio-runtime-worker' panicked at 'can not convert float seconds to Duration: value is either too big or NaN', /usr/src/rustc-1.63.0/library/core/src/time.rs:744:23
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+SELECT id FROM fleet; rows: 0, elapsed: 590.387µs
+GET / text/html:
+   >> No matching routes for GET / text/html.
+   >> Responding with registered (not_found) 404 catcher.
+[2023-02-25 07:30:49.041729521 UTC] GET "/" 404 Not Found 0.000885304
+   >> Response succeeded.
+GET /favicon.ico image/avif:
+   >> No matching routes for GET /favicon.ico image/avif.
+   >> Responding with registered (not_found) 404 catcher.
+[2023-02-25 07:30:49.206142063 UTC] GET "/favicon.ico" 404 Not Found 0.000784351
+   >> Response succeeded.
+SELECT id FROM fleet; rows: 0, elapsed: 1.018ms
+SELECT id FROM fleet; rows: 0, elapsed: 688.396µs
+....
+SELECT id FROM fleet; rows: 0, elapsed: 675.524µs
+GET /:
+   >> No matching routes for GET /.
+   >> Responding with registered (not_found) 404 catcher.
+[2023-02-25 07:34:26.897006829 UTC] GET "/" 404 Not Found 0.00051713
+   >> Response succeeded.
+SELECT id FROM fleet; rows: 0, elapsed: 630.538µs
+
+```
