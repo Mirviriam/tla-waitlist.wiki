@@ -1,4 +1,6 @@
-This is to serve as reminder of the little painful issues which creep back into the project as time goes on and the stack notes become so large we need to check list our processes.
+# Resolved
+
+This first section is to serve as reminder of the little painful issues which creep back into the project as time goes on and the stack notes become so large we need to check list our processes.
 
 ### DATABASE_URL 
 **Error**:
@@ -17,24 +19,13 @@ This is to serve as reminder of the little painful issues which creep back into 
 
 ### Can't connect to local MySQL server through socket
 
-└─# mysql  
+> mysql  
 ERROR 2002 (HY000): Can't connect to local MySQL server through socket '/var/run/mysqld/mysqld.sock' (2)
+
+**Fix**:
                                                                                                                                                                                                        
-└─# service mysql start
-                                                                                                                                                                                                       
-└─# mysql
-Welcome to the MySQL monitor.  Commands end with ; or \g.
-Your MySQL connection id is 8
-Server version: 8.0.32 MySQL Community Server - GPL
-
-Copyright (c) 2000, 2023, Oracle and/or its affiliates.
-
-Oracle is a registered trademark of Oracle Corporation and/or its
-affiliates. Other names may be trademarks of their respective
-owners.
-
-Type 'help;' or '\h' for help. Type '\c' to clear the current input statement.
-
+> service mysql start
+       
 mysql>
 
 ### ERROR 1046 (3D000): No database selected 
@@ -69,21 +60,24 @@ Database changed
 mysql> INSERT INTO waitlist (name, is_open, is_archived) values ("TDF HQ", 0, 0);
 Query OK, 1 row affected (0.08 sec)
 
+
+# Unsolved
+
 ### Redirect URL fills with wrapped / parsed string
 
-http://localhost:3000/auth/%3C!doctype%20html%3E%3Chtml%20lang=%22en%22%3E%3Chead%3E%3Cmeta%20charset=%22utf-8%22/%3E%3Cmeta%20name=%22viewport%22%20content=%22width=device-width,initial-scale=1%22/%3E%3Cmeta%20name=%22theme-color%22%20content=%22#000000%22/%3E%3Ctitle%3ETLA:%20Three%20Letter%20Acronym%3C/title%3E%3Cscript%20defer=%22defer%22%20src=%22/static/js/main.a5a9cfb4.js%22%3E%3C/script%3E%3Clink%20href=%22/static/css/main.5efd662a.css%22%20rel=%22stylesheet%22%3E%3C/head%3E%3Cbody%3E%3Cnoscript%3EYou%20need%20to%20enable%20JavaScript%20to%20run%20this%20app.%3C/noscript%3E%3Cdiv%20id=%22root%22%3E%3C/div%3E%3C/body%3E%3C/html%3E
+> http://localhost:3000/auth/%3C!doctype%20html%3E%3Chtml%20lang=%22en%22%3E%3Chead%3E%3Cmeta%20charset=%22utf-8%22/%3E%3Cmeta%20name=%22viewport%22%20content=%22width=device-width,initial-scale=1%22/%3E%3Cmeta%20name=%22theme-color%22%20content=%22#000000%22/%3E%3Ctitle%3ETLA:%20Three%20Letter%20Acronym%3C/title%3E%3Cscript%20defer=%22defer%22%20src=%22/static/js/main.a5a9cfb4.js%22%3E%3C/script%3E%3Clink%20href=%22/static/css/main.5efd662a.css%22%20rel=%22stylesheet%22%3E%3C/head%3E%3Cbody%3E%3Cnoscript%3EYou%20need%20to%20enable%20JavaScript%20to%20run%20this%20app.%3C/noscript%3E%3Cdiv%20id=%22root%22%3E%3C/div%3E%3C/body%3E%3C/html%3E
 
 Back end shows:
 
- HTTP  25/02/2023 07:31:07 127.0.0.1 GET /auth/%3C!doctype%20html%3E%3Chtml%20lang=%22en%22%3E%3Chead%3E%3Cmeta%20charset=%22utf-8%22/%3E%3Cmeta%20name=%22viewport%22%20content=%22width=device-width,initial-scale=1%22/%3E%3Cmeta%20name=%22theme-color%22%20content=%22
+> HTTP  25/02/2023 07:31:07 127.0.0.1 GET /auth/%3C!doctype%20html%3E%3Chtml%20lang=%22en%22%3E%3Chead%3E%3Cmeta%20charset=%22utf-8[%22/%3E%3Cmeta%20name=%22viewport%22%20content=%22width=device-width,initial-scale=1%22/%3E%3Cmeta%20name=%22theme-color%22%20content=%22
 
 Extra details:
 
-NPM Build is erroring - stackoverflow reports tersers 14.x over more recent versions - [Link](https://stackoverflow.com/questions/54498596/how-do-i-resolve-the-react-app-error-for-npm-run-build-failed-to-compile-faile)
+> NPM Build is erroring - stackoverflow reports tersers 14.x over more recent versions - [Link](https://stackoverflow.com/questions/54498596/how-do-i-resolve-the-react-app-error-for-npm-run-build-failed-to-compile-faile)
 
 Debugger for google chrome:
 
-Failed to load resource: the server responded with a status of 404 (Not Found)
+> Failed to load resource: the server responded with a status of 404 (Not Found)
 
 Backend:
 
