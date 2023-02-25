@@ -108,3 +108,24 @@ GET /:
 SELECT id FROM fleet; rows: 0, elapsed: 630.538µs
 
 ```
+
+### Rust time.rs NAN / const overflow?
+
+Error:
+
+> thread 'tokio-runtime-worker' panicked at 'can not convert float seconds to Duration: value is either too big or NaN', 
+
+Status:
+
+> Unresolved - not sure its necessary - but also unsure how to implement work
+
+Located in our server as part of rust framework
+
+> /usr/src/rustc-1.63.0/library/core/src/time.rs:744:23
+
+ 
+Documentation:  https://doc.rust-lang.org/stable/std/time/struct.Duration.html
+Discussion: https://users.rust-lang.org/t/duration-from-float-without-panic/47528/9
+Issue 3 of 5 on repo: https://github.com/rust-lang/rust/issues/72440
+Pull request possibly offering alternative in 1.58.1:  https://github.com/rust-lang/rust/pull/89542
+
