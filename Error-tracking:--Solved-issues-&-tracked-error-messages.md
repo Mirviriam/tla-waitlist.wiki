@@ -129,3 +129,47 @@ Discussion: https://users.rust-lang.org/t/duration-from-float-without-panic/4752
 Issue 3 of 5 on repo: https://github.com/rust-lang/rust/issues/72440
 Pull request possibly offering alternative in 1.58.1:  https://github.com/rust-lang/rust/pull/89542
 
+### Cookies not set after signing successfully & ESI setup, but changing user to admin via page makes all pages blank after sign in again
+
+SELECT id FROM fleet; rows: 0, elapsed: 1.321ms
+SELECT id FROM fleet; rows: 0, elapsed: 1.431ms
+SELECT id FROM fleet; rows: 0, elapsed: 574.881µs
+GET /api/auth/whoami:
+   >> Matched: (whoami) GET /api/auth/whoami
+   >> `AuthenticatedAccount` request guard failed: MissingCookie.
+   >> Outcome: Failure
+   >> Responding with registered (not_authorized) 401 catcher.
+[2023-02-23 21:20:58.375068052 UTC] GET "/api/auth/whoami" 401 Unauthorized 0.002139049
+   >> Response succeeded.
+GET /api/v2/announcements:
+   >> Matched: (list) GET /api/v2/announcements
+SELECT id, message, is_alert …; rows: 0, elapsed: 4.317ms
+
+SELECT
+  id,
+  message,
+  is_alert AS `is_alert!: bool`,
+  pages,
+  created_by_id,
+  created_at,
+  revoked_by_id,
+  revoked_at
+FROM
+  announcement
+WHERE
+  revoked_at IS NULL
+
+   >> Outcome: Success
+[2023-02-23 21:20:58.413593216 UTC] GET "/api/v2/announcements" 200 OK 0.007171257
+   >> Response succeeded.
+SELECT id FROM fleet; rows: 0, elapsed: 317.891µs
+SELECT id FROM fleet; rows: 0, elapsed: 311.767µs
+SELECT id FROM fleet; rows: 0, elapsed: 1.289ms
+SELECT id FROM fleet; rows: 0, elapsed: 1.321ms
+SELECT id FROM fleet; rows: 0, elapsed: 1.142ms
+GET /api/auth/login_url?:
+   >> Matched: (login_url) GET /api/auth/login_url?<alt>&<fc>
+   >> Outcome: Success
+[2023-02-23 21:21:26.377369846 UTC] GET "/api/auth/login_url?" 200 OK 0.000723342
+   >> Response succeeded.
+SELECT id FROM fleet; rows: 0, elapsed: 457.892µs
