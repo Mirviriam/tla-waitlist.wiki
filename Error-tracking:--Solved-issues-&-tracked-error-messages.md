@@ -81,7 +81,7 @@ Debugger for google chrome:
 
 Backend:
 
-````
+```
 SELECT character_id FROM refresh_token; rows: 0, elapsed: 1.229ms
 thread 'tokio-runtime-worker' panicked at 'can not convert float seconds to Duration: value is either too big or NaN', /usr/src/rustc-1.63.0/library/core/src/time.rs:744:23
 note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
