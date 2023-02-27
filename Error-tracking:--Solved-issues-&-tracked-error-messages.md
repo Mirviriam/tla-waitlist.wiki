@@ -131,6 +131,7 @@ Pull request possibly offering alternative in 1.58.1:  https://github.com/rust-l
 
 ### Cookies not set after signing successfully & ESI setup, but changing user to admin via page makes all pages blank after sign in again
 
+```
 SELECT id FROM fleet; rows: 0, elapsed: 1.321ms
 SELECT id FROM fleet; rows: 0, elapsed: 1.431ms
 SELECT id FROM fleet; rows: 0, elapsed: 574.881µs
@@ -173,3 +174,4 @@ GET /api/auth/login_url?:
 [2023-02-23 21:21:26.377369846 UTC] GET "/api/auth/login_url?" 200 OK 0.000723342
    >> Response succeeded.
 SELECT id FROM fleet; rows: 0, elapsed: 457.892µs
+```
